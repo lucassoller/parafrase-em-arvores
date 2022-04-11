@@ -1,0 +1,229 @@
+#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include "arvore.h"
+
+struct TNodoA
+{
+    char info[TAM];
+    int FB;
+    struct TNodoA *esq;
+    struct TNodoA *dir;
+};
+typedef struct TNodoA;
+
+// atribui NULL a arvore
+pNodoA* criaArvore(void)
+{
+    return NULL;
+}
+
+// insere um nodo em uma abp
+pNodoA* insereABP(pNodoA *a, char ch)
+{
+    // se a subarvore está vazia, o nodo é raiz da subarvore
+    if (a == NULL)
+    {
+        a = (pNodoA*) malloc(sizeof(pNodoA));
+        strcpy(a->info, ch);
+        a->esq = NULL;
+        a->dir = NULL;
+    }
+    // testa se o nodo a ser inserido é maior que o nodo testado
+    else if (strcmp(ch, a->info) > 0)
+        // insere o nodo na subarvore esquerda
+        a->esq = insereABP(a->esq, ch);
+    // testa se o nodo a ser inserido é maior que o nodo testado
+    else if (strcmp(ch, a->info) < 0)
+        // insere o nodo na subarvore direita
+        a->dir = insereABP(a->dir, ch);
+    return a;
+}
+
+// procura o nodo na arvore e o retorna
+pNodoA* consulta(pNodoA *a, char ch)
+{
+    // procura enquanto a arvore não é nula
+    while (a != NULL)
+    {
+        comp++;
+        // se a chave é igual a palavra do nodo, achou o nodo
+        if (strcmp(ch, a->info) == 0)
+        {
+            comp++;
+            // retorna o nodo
+            return a;
+        }
+        else
+        {
+            comp++;
+            // se a chave é menor que a palavra do nodo, procura na subarvore da esquerda
+            if (strcmp(ch, a->info) < 0)
+                a = a->esq;
+            // se a chave é maior que a palavra do nodo, procura na subarvore da direita
+            else
+                a = a->dir;
+        }
+    }
+    // não achou o nodo
+    return NULL;
+}
+
+// remove o nodo da arvore e retorna a arvore
+pNodoA* removeNodo(pNodoA* a, char ch)
+{
+    pNodoA* nodoAux;
+
+    if (a == NULL)
+        return NULL;
+    else if (strcmp(ch, a->info) < 0)
+        a->esq = removeNodo(a->esq, ch);
+    else if (strcmp(ch, a->info) > 0)
+        a->dir = removeNodo(a->dir, ch);
+    else // achou o nó a remover
+    {
+        // nó sem filhos
+        if (a->esq == NULL && a->dir == NULL)
+        {
+            free(a);
+            a = NULL;
+        }
+        // nó só tem filho à direita
+        else if (a->esq == NULL)
+        {
+            nodoAux = a;
+            a = a->dir;
+            free(nodoAux);
+        }
+        // nó só tem filho à esquerda
+        else if (a->dir == NULL)
+        {
+            nodoAux = a;
+            a = a->esq;
+            free(nodoAux);
+        }
+        // nó tem os dois filhos
+        else
+        {
+            nodoAux = a->esq;
+            // procura o maior nó na subarvore da esquerda
+            while (nodoAux->dir != NULL)
+            {
+                nodoAux = nodoAux->dir;
+            }
+            strcpy(a->info, nodoAux->info); // troca as informações
+            strcpy(nodoAux->info, ch);
+            a->esq = removeNodo(a->esq, ch);
+        }
+    }
+
+    // retorna a arvore
+    return a;
+}
+
+void preFixadoEsq(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        printf("%d\n",a->info);
+        preFixadoEsq(a->esq);
+        preFixadoEsq(a->dir);
+    }
+}
+
+void centralEsq(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        centralEsq(a->esq);
+        printf("%d\n",a->info);
+        centralEsq(a->dir);
+    }
+}
+
+void posFixadoEsq(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        posFixadoEsq(a->esq);
+        posFixadoEsq(a->dir);
+        printf("%d\n",a->info);
+    }
+}
+
+void preFixadoDir(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        printf("%d\n",a->info);
+        preFixadoDir(a->dir);
+        preFixadoDir(a->esq);
+    }
+}
+
+void centralDir(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        centralDir(a->dir);
+        printf("%d\n",a->info);
+        centralDir(a->esq);
+    }
+}
+
+void posFixadoDir(pNodoA *a)
+{
+    if (a!= NULL)
+    {
+        posFixadoDir(a->dir);
+        posFixadoDir(a->esq);
+        printf("%d\n",a->info);
+    }
+}
+
+// conta os nodos da arvore
+int contaNodos(pNodoA *a)
+{
+    if(a != NULL)
+        // retorna a soma de 1 com a soma dos nodos da esquerda e com a soma dos nodos da direita
+        return 1 + contaNodos(a->esq) + contaNodos(a->dir);
+    return 0;
+}
+
+// retorna altura da arvore
+int alturaArvore(pNodoA *a)
+{
+    int esq, dir;
+    // se a arvore não estiver vazia
+    if(a != NULL)
+    {
+        // altura da subarvore da esquerda somada de 1
+        esq = 1 + alturaArvore(a->esq);
+        // altura da subarvore da direita somada de 1
+        dir = 1 + alturaArvore(a->dir);
+
+        // se a altura da arvore esquerda é maior ou igual que a da direita, retorna a altura da esquerda
+        if(esq >= dir)
+        {
+            return esq;
+        }
+        // se não, retorna a altura da arvore direita
+        return dir;
+    }
+    // se estiver vazia, retorna 0
+    return 0;
+}
+
+// testa se a avl é balanceada ou não
+int ehAVLBalanceada(pNodoA *a)
+{
+    int alt_esq, alt_dir;
+    if (a!=NULL)
+    {
+        alt_esq = altura(a->esq);
+        alt_dir = altura(a->dir);
+        return ((alt_esq - alt_dir <2) && (alt_dir - alt_esq <2) && (balanceada(a->esq)) && (balanceada(a->dir)));
+    }
+    else
+        return 1;
+}
