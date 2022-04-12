@@ -3,15 +3,6 @@
 #include <stdlib.h>
 #include "arvore.h"
 
-struct TNodoA
-{
-    char info[TAM];
-    int FB;
-    struct TNodoA *esq;
-    struct TNodoA *dir;
-};
-typedef struct TNodoA;
-
 // atribui NULL a arvore
 pNodoA* criaArvore(void)
 {
@@ -19,29 +10,30 @@ pNodoA* criaArvore(void)
 }
 
 // insere um nodo em uma abp
-pNodoA* insereABP(pNodoA *a, char ch)
+pNodoA* insereABP(pNodoA *a, char ch[], char sinonimo[])
 {
     // se a subarvore está vazia, o nodo é raiz da subarvore
     if (a == NULL)
     {
         a = (pNodoA*) malloc(sizeof(pNodoA));
         strcpy(a->info, ch);
+        strcpy(a->sinonimo, sinonimo);
         a->esq = NULL;
         a->dir = NULL;
     }
     // testa se o nodo a ser inserido é maior que o nodo testado
     else if (strcmp(ch, a->info) > 0)
-        // insere o nodo na subarvore esquerda
-        a->esq = insereABP(a->esq, ch);
-    // testa se o nodo a ser inserido é maior que o nodo testado
-    else if (strcmp(ch, a->info) < 0)
         // insere o nodo na subarvore direita
-        a->dir = insereABP(a->dir, ch);
+        a->dir = insereABP(a->dir, ch, sinonimo);
+    // testa se o nodo a ser inserido é menor que o nodo testado
+    else if (strcmp(ch, a->info) < 0)
+        // insere o nodo na subarvore esquerda
+        a->esq = insereABP(a->esq, ch, sinonimo);
     return a;
 }
 
 // procura o nodo na arvore e o retorna
-pNodoA* consulta(pNodoA *a, char ch)
+pNodoA* consulta(pNodoA *a, char ch[])
 {
     // procura enquanto a arvore não é nula
     while (a != NULL)
@@ -70,7 +62,7 @@ pNodoA* consulta(pNodoA *a, char ch)
 }
 
 // remove o nodo da arvore e retorna a arvore
-pNodoA* removeNodo(pNodoA* a, char ch)
+pNodoA* removeNodo(pNodoA* a, char ch[])
 {
     pNodoA* nodoAux;
 
@@ -125,9 +117,24 @@ void preFixadoEsq(pNodoA *a)
 {
     if (a!= NULL)
     {
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
         preFixadoEsq(a->esq);
         preFixadoEsq(a->dir);
+    }
+}
+
+void preFixadoEsq2(pNodoA *a, int nivel)
+{
+    if (a!= NULL)
+    {
+        for(int i = 0; i < nivel; i++)
+        {
+            printf("=");
+        }
+        printf("%s-%s\n",a->info, a->sinonimo);
+        nivel++;
+        preFixadoEsq2(a->esq, nivel);
+        preFixadoEsq2(a->dir, nivel);
     }
 }
 
@@ -136,7 +143,7 @@ void centralEsq(pNodoA *a)
     if (a!= NULL)
     {
         centralEsq(a->esq);
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
         centralEsq(a->dir);
     }
 }
@@ -147,7 +154,7 @@ void posFixadoEsq(pNodoA *a)
     {
         posFixadoEsq(a->esq);
         posFixadoEsq(a->dir);
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
     }
 }
 
@@ -155,7 +162,7 @@ void preFixadoDir(pNodoA *a)
 {
     if (a!= NULL)
     {
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
         preFixadoDir(a->dir);
         preFixadoDir(a->esq);
     }
@@ -166,7 +173,7 @@ void centralDir(pNodoA *a)
     if (a!= NULL)
     {
         centralDir(a->dir);
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
         centralDir(a->esq);
     }
 }
@@ -177,7 +184,7 @@ void posFixadoDir(pNodoA *a)
     {
         posFixadoDir(a->dir);
         posFixadoDir(a->esq);
-        printf("%d\n",a->info);
+        printf("%s\n",a->info);
     }
 }
 
@@ -220,9 +227,9 @@ int ehAVLBalanceada(pNodoA *a)
     int alt_esq, alt_dir;
     if (a!=NULL)
     {
-        alt_esq = altura(a->esq);
-        alt_dir = altura(a->dir);
-        return ((alt_esq - alt_dir <2) && (alt_dir - alt_esq <2) && (balanceada(a->esq)) && (balanceada(a->dir)));
+        alt_esq = alturaArvore(a->esq);
+        alt_dir = alturaArvore(a->dir);
+        return ((alt_esq - alt_dir <2) && (alt_dir - alt_esq <2) && (ehAVLBalanceada(a->esq)) && (ehAVLBalanceada(a->dir)));
     }
     else
         return 1;
