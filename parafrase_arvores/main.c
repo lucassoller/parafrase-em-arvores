@@ -11,16 +11,10 @@ int main()
 {
     setlocale(LC_ALL, "");
 
-    pNodoA *a, *b;
-    char saida[10000][20];
-    char texto[10000][20];
-    char linhas[10000][40];
-    char palavra[20];
-    char sinonimo[20];
-    int numero_palavras = 0;
-    int numero_linhas = 0;
-    int i = 0, j = 0;
-    comp = 0;
+    pNodoA *arvoreABP, *arvoreAVL, *aux;
+    char saida[10000][20], texto[10000][20], linhas[10000][40], palavra[20], sinonimo[20];
+    int numero_palavras = 0, numero_linhas = 0, i = 0, j = 0, ok, compABP = 0, compAVL = 0;
+    rotacao = 0;
 
     /*if (argc!=4)  //numero de parametros esperado: nome do programa (argv[0]), nome do arq de entrada(argv[1]), nome do arq de saida(argv[2])
     {
@@ -29,7 +23,8 @@ int main()
     }else{*/
 
         // inicializa a arvore
-        a = criaArvore();
+        arvoreABP = criaArvore();
+        arvoreAVL = criaArvore();
 
         // carrega todas as linhas do dicionario no vetor
         carrega_linhas("linhas.txt", linhas, &numero_linhas);
@@ -42,7 +37,8 @@ int main()
             // separa a palavra do significado
             divide_palavra(linhas[i], palavra, sinonimo);
             // insere na abp
-            a = insereABP(a, palavra, sinonimo);
+            arvoreABP = insereABP(arvoreABP, palavra, sinonimo);
+            arvoreAVL = insereAVL(arvoreAVL, palavra, sinonimo, &ok);
             // incrementa o vetor
             i++;
         }
@@ -54,14 +50,21 @@ int main()
         // percorre o vetor
         while(j < numero_palavras && strlen(texto[j]) != 0)
         {
-            // busca o nodo na arvore que tenha a chave que corresponde a palavra
-            b = consulta(a, texto[j]);
+            // busca o nodo na arvore abp que tenha a chave que corresponde a palavra
+            comp = 0;
+            aux = consulta(arvoreABP, texto[j]);
+            compABP += comp;
 
-            // testa se o nodo est� vazio
-            if(b != NULL)
+            // busca o nodo na arvore avl que tenha a chave que corresponde a palavra
+            comp = 0;
+            aux = consulta(arvoreAVL, texto[j]);
+            compAVL += comp;
+
+            // testa se o nodo está vazio
+            if(aux != NULL)
             {
                 // copia o sinonimo da palavra para o vetor de saida
-                strcpy(saida[j], b->sinonimo);
+                strcpy(saida[j], aux->sinonimo);
             }else
             {
                 // se o nodo estiver vazio, copia a propria palavra buscada no vetor de saida
@@ -75,14 +78,23 @@ int main()
         salva_texto("saida.txt", saida, numero_palavras);
         //salva_texto(argv[3], saida, numero_palavras);
 
-        preFixadoEsq2(a, 1);
-
         // mostra as estatisticas da abp na tela
-        printf("\n============ ESTATISTICAS ABP ============\n"
-               "Numero de Nodos: %d\n"
+        printf("\n============ ESTATÍSTICAS ABP ============\n"
+               "Número de Nodos: %d\n"
                "Altura: %d\n"
-               "Rotacoes: 0\n"
-               "Comparacoes: %d", contaNodos(a), alturaArvore(a), comp);
+               "Rotações: 0\n"
+               "Comparações: %d\n\n\n", contaNodos(arvoreABP), alturaArvore(arvoreABP), compABP);
+
+        // mostra as estatisticas da avl na tela
+        printf("\n============ ESTATÍSTICAS AVL ============\n"
+               "Número de Nodos: %d\n"
+               "Altura: %d\n"
+               "Rotações: %d\n"
+               "Comparações: %d\n\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, compAVL);
     //}
+    preFixadoEsq2(arvoreABP, 1);
+    printf("\n\n");
+    preFixadoEsq2(arvoreAVL, 1);
+
     return 0;
 }

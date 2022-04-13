@@ -3,6 +3,7 @@
 
 // variavel global
 int comp;
+int rotacao;
 
 struct TNodoA
 {
@@ -30,3 +31,11 @@ void posFixadoDir(pNodoA *a);
 int contaNodos(pNodoA *a);
 int alturaArvore(pNodoA *a);
 int ehAVLBalanceada(pNodoA *a);
+
+pNodoA* rotacao_direita(pNodoA *a);
+pNodoA* rotacao_esquerda(pNodoA *a);
+pNodoA* rotacao_dupla_direita (pNodoA* a);
+pNodoA* rotacao_dupla_esquerda (pNodoA *a);
+pNodoA* insereAVL (pNodoA *a, char ch[], char sinonimo[], int *ok);
+pNodoA* caso1(pNodoA *a, int *ok);
+pNodoA* caso2(pNodoA *a, int *ok);

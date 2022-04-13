@@ -12,7 +12,7 @@ pNodoA* criaArvore(void)
 // insere um nodo em uma abp
 pNodoA* insereABP(pNodoA *a, char ch[], char sinonimo[])
 {
-    // se a subarvore está vazia, o nodo é raiz da subarvore
+    // se a subarvore estÃ¡ vazia, o nodo Ã© raiz da subarvore
     if (a == NULL)
     {
         a = (pNodoA*) malloc(sizeof(pNodoA));
@@ -21,11 +21,11 @@ pNodoA* insereABP(pNodoA *a, char ch[], char sinonimo[])
         a->esq = NULL;
         a->dir = NULL;
     }
-    // testa se o nodo a ser inserido é maior que o nodo testado
+    // testa se o nodo a ser inserido Ã© maior que o nodo testado
     else if (strcmp(ch, a->info) > 0)
         // insere o nodo na subarvore direita
         a->dir = insereABP(a->dir, ch, sinonimo);
-    // testa se o nodo a ser inserido é menor que o nodo testado
+    // testa se o nodo a ser inserido Ã© menor que o nodo testado
     else if (strcmp(ch, a->info) < 0)
         // insere o nodo na subarvore esquerda
         a->esq = insereABP(a->esq, ch, sinonimo);
@@ -35,11 +35,11 @@ pNodoA* insereABP(pNodoA *a, char ch[], char sinonimo[])
 // procura o nodo na arvore e o retorna
 pNodoA* consulta(pNodoA *a, char ch[])
 {
-    // procura enquanto a arvore não é nula
+    // procura enquanto a arvore nÃ£o Ã© nula
     while (a != NULL)
     {
         comp++;
-        // se a chave é igual a palavra do nodo, achou o nodo
+        // se a chave Ã© igual a palavra do nodo, achou o nodo
         if (strcmp(ch, a->info) == 0)
         {
             comp++;
@@ -49,15 +49,15 @@ pNodoA* consulta(pNodoA *a, char ch[])
         else
         {
             comp++;
-            // se a chave é menor que a palavra do nodo, procura na subarvore da esquerda
+            // se a chave Ã© menor que a palavra do nodo, procura na subarvore da esquerda
             if (strcmp(ch, a->info) < 0)
                 a = a->esq;
-            // se a chave é maior que a palavra do nodo, procura na subarvore da direita
+            // se a chave Ã© maior que a palavra do nodo, procura na subarvore da direita
             else
                 a = a->dir;
         }
     }
-    // não achou o nodo
+    // nÃ£o achou o nodo
     return NULL;
 }
 
@@ -72,38 +72,38 @@ pNodoA* removeNodo(pNodoA* a, char ch[])
         a->esq = removeNodo(a->esq, ch);
     else if (strcmp(ch, a->info) > 0)
         a->dir = removeNodo(a->dir, ch);
-    else // achou o nó a remover
+    else // achou o nÃ³ a remover
     {
-        // nó sem filhos
+        // nÃ³ sem filhos
         if (a->esq == NULL && a->dir == NULL)
         {
             free(a);
             a = NULL;
         }
-        // nó só tem filho à direita
+        // nÃ³ sÃ³ tem filho Ã  direita
         else if (a->esq == NULL)
         {
             nodoAux = a;
             a = a->dir;
             free(nodoAux);
         }
-        // nó só tem filho à esquerda
+        // nÃ³ sÃ³ tem filho Ã  esquerda
         else if (a->dir == NULL)
         {
             nodoAux = a;
             a = a->esq;
             free(nodoAux);
         }
-        // nó tem os dois filhos
+        // nÃ³ tem os dois filhos
         else
         {
             nodoAux = a->esq;
-            // procura o maior nó na subarvore da esquerda
+            // procura o maior nÃ³ na subarvore da esquerda
             while (nodoAux->dir != NULL)
             {
                 nodoAux = nodoAux->dir;
             }
-            strcpy(a->info, nodoAux->info); // troca as informações
+            strcpy(a->info, nodoAux->info); // troca as informaÃ§Ãµes
             strcpy(nodoAux->info, ch);
             a->esq = removeNodo(a->esq, ch);
         }
@@ -201,7 +201,7 @@ int contaNodos(pNodoA *a)
 int alturaArvore(pNodoA *a)
 {
     int esq, dir;
-    // se a arvore não estiver vazia
+    // se a arvore nÃ£o estiver vazia
     if(a != NULL)
     {
         // altura da subarvore da esquerda somada de 1
@@ -209,19 +209,19 @@ int alturaArvore(pNodoA *a)
         // altura da subarvore da direita somada de 1
         dir = 1 + alturaArvore(a->dir);
 
-        // se a altura da arvore esquerda é maior ou igual que a da direita, retorna a altura da esquerda
+        // se a altura da arvore esquerda Ã© maior ou igual que a da direita, retorna a altura da esquerda
         if(esq >= dir)
         {
             return esq;
         }
-        // se não, retorna a altura da arvore direita
+        // se nÃ£o, retorna a altura da arvore direita
         return dir;
     }
     // se estiver vazia, retorna 0
     return 0;
 }
 
-// testa se a avl é balanceada ou não
+// testa se a avl Ã© balanceada ou nÃ£o
 int ehAVLBalanceada(pNodoA *a)
 {
     int alt_esq, alt_dir;
@@ -233,4 +233,151 @@ int ehAVLBalanceada(pNodoA *a)
     }
     else
         return 1;
+}
+
+pNodoA* rotacao_direita(pNodoA* a)
+{
+    pNodoA *u;
+    rotacao++;
+
+    u = a->esq;
+    a->esq = u->dir;
+    u->dir = a;
+    a->FB = 0;
+    a = u;
+    return a;
+}
+
+pNodoA* rotacao_esquerda(pNodoA *a)
+{
+    pNodoA *z;
+    rotacao++;
+
+    z = a->dir;
+    a->dir = z->esq;
+    z->esq = a;
+    a->FB = 0;
+    a = z;
+    return a;
+}
+
+pNodoA* rotacao_dupla_direita (pNodoA* a)
+{
+    pNodoA *u, *v;
+    rotacao += 2;
+
+    u = a->esq;
+    v = u->dir;
+    u->dir = v->esq;
+    v->esq = u;
+    a->esq = v->dir;
+    v->dir = a;
+    if (v->FB == 1) a->FB = -1;
+    else a->FB = 0;
+    if (v->FB == -1) u->FB = 1;
+    else u->FB = 0;
+    a = v;
+    return a;
+}
+
+pNodoA* rotacao_dupla_esquerda (pNodoA *a)
+{
+    pNodoA *z, *y;
+    rotacao += 2;
+
+    z = a->dir;
+    y = z->esq;
+    z->esq = y->dir;
+    y->dir = z;
+    a->dir = y->esq;
+    y->esq = a;
+    if (y->FB == -1) a->FB = 1;
+    else a->FB = 0;
+    if (y->FB == 1) z->FB = -1;
+    else z->FB = 0;
+    a = y;
+    return a;
+}
+
+pNodoA* insereAVL(pNodoA *a, char ch[], char sinonimo[], int *ok)
+{
+    /* Insere nodo em uma Ã¡rvore AVL, onde A representa a raiz da Ã¡rvore,
+    ch, a chave a ser inserida e h a altura da Ã¡rvore */
+    if (a == NULL)
+    {
+        a = (pNodoA*) malloc(sizeof(pNodoA));
+        strcpy(a->info, ch);
+        strcpy(a->sinonimo, sinonimo);
+        a->esq = NULL;
+        a->dir = NULL;
+        a->FB = 0;
+        *ok = 1;
+    }
+    else if(strcmp(ch, a->info) < 0)
+    {
+        a->esq = insereAVL(a->esq, ch, sinonimo, ok);
+        if (*ok)
+        {
+            switch (a->FB)
+            {
+            case -1:
+                a->FB = 0;
+                *ok = 0;
+                break;
+            case 0:
+                a->FB = 1;
+                break;
+            case 1:
+                a = caso1(a, ok);
+                break;
+            }
+        }
+    }
+    else
+    {
+        a->dir = insereAVL(a->dir, ch, sinonimo, ok);
+        if (*ok)
+        {
+            switch (a->FB)
+            {
+            case 1:
+                a->FB = 0;
+                *ok = 0;
+                break;
+            case 0:
+                a->FB = -1;
+                break;
+            case -1:
+                a = caso2(a, ok);
+                break;
+            }
+        }
+    }
+    return a;
+}
+
+pNodoA* caso1(pNodoA *a, int *ok)
+{
+    pNodoA *z;
+    z = a->esq;
+    if (z->FB == 1)
+        a = rotacao_direita(a);
+    else
+        a = rotacao_dupla_direita(a);
+    a->FB = 0;
+    *ok = 0;
+    return a;
+}
+
+pNodoA* caso2(pNodoA *a, int *ok)
+{
+    pNodoA *z;
+    z = a->dir;
+    if (z->FB == -1)
+        a = rotacao_esquerda(a);
+    else
+        a = rotacao_dupla_esquerda(a);
+    a->FB = 0;
+    *ok = 0;
+    return a;
 }

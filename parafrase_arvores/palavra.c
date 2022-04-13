@@ -15,25 +15,29 @@ void divide_palavra(char linha[], char palavra[], char sinonimo[])
     }
 }
 
-// formata a palavra e armazena no vetor
-void formata_palavra(char palavra[])
-{
-    char *aux;
-    aux = strtok(palavra, " \n\t");
-    strcpy(palavra, strcat(aux, " "));
-}
-
 // aplica todos separadores no texto e armazena no vetor
-void aplica_separadores(char texto[][20], char linhas[], int *numero_palavras)
+void aplica_separadores(char texto[][20], char linha[], int *numero_palavras)
 {
-    char separador[]= {" ,.&*%\?!;/'@\"$#=><()][}{:\n\t"};
+    char separador[]= {" _,.&*%\?!;/'@\"$#=><()][}{:\n\t"};
     char *palavra;
 
-    palavra = strtok(strlwr(linhas), separador);
+    // aplica os separadores na linha
+    palavra = strtok(strlwr(linha), separador);
     while(palavra != NULL)
     {
+        // armazena no vetor de texto
         strcpy(texto[*numero_palavras], palavra);
         palavra = strtok(NULL, separador);
+        // incrementa o contador
         (*numero_palavras)++;
     }
 }
+
+// remove a quebra de linha e armazena no vetor de linhas
+ void remove_quebra_linha(char linhas[][40], char linha[], int *numero_linhas)
+ {
+    // armaze a linha do arquivo no vetor de linhas
+    strcpy(linhas[*numero_linhas], strtok(strlwr(linha), "\n\t"));
+    // incrementa o contador
+    (*numero_linhas)++;
+ }
