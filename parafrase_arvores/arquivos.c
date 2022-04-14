@@ -54,7 +54,7 @@ void carrega_linhas(char nome_arquivo[], char linhas[][40], int *numero_linhas)
 void carrega_texto(char nome_arquivo[], char texto[][20], int *numero_palavras)
 {
     FILE *arq = NULL;
-    char linha[10000];
+    char linha[1000];
 
     // abre o arquivo
     if((arq = fopen(nome_arquivo, "r")))

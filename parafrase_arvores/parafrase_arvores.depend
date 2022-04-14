@@ -1,12 +1,12 @@
 # depslib dependency file v1.0
-1649817433 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\arquivos.c
+1649833757 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\arquivos.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	"arquivos.h"
 	"palavra.h"
 
-1649822779 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\main.c
+1649893624 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
@@ -19,7 +19,7 @@
 	<stdio.h>
 	<stdlib.h>
 
-1649820197 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\arvore.c
+1649823503 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\arvore.c
 	<string.h>
 	<stdio.h>
 	<stdlib.h>
@@ -29,7 +29,7 @@
 	<stdio.h>
 	<stdlib.h>
 
-1649817407 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\palavra.c
+1649894709 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores\palavra.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>

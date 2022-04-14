@@ -6,8 +6,7 @@
 #include "arvore.h"
 #include "palavra.h"
 
-//int main(int argc, char *argv[])
-int main()
+int main(int argc, char *argv[])
 {
     setlocale(LC_ALL, "");
 
@@ -16,24 +15,22 @@ int main()
     int numero_palavras = 0, numero_linhas = 0, i = 0, j = 0, ok, compABP = 0, compAVL = 0;
     rotacao = 0;
 
-    /*if (argc!=4)  //numero de parametros esperado: nome do programa (argv[0]), nome do arq de entrada(argv[1]), nome do arq de saida(argv[2])
+    if (argc!=4)  //numero de parametros esperado: nome do programa (argv[0]), nome do arq de entrada(argv[1]), nome do arq de saida(argv[2])
     {
         printf ("Numero incorreto de parametros.\n Para chamar o programa digite: parafrase_arvores <arq_dicionario> <arq_entrada> <arq_saida>\n");
         return 1;
-    }else{*/
+    }else{
 
         // inicializa a arvore
         arvoreABP = criaArvore();
         arvoreAVL = criaArvore();
 
         // carrega todas as linhas do dicionario no vetor
-        carrega_linhas("linhas.txt", linhas, &numero_linhas);
-        //carrega_linhas(argv[1], linhas, &numero_linhas);
+        carrega_linhas(argv[1], linhas, &numero_linhas);
 
         // percorre o vetor e insere cada linha do dicionario na abp
         while(i < numero_linhas && strlen(linhas[i]) != 0)
         {
-            printf("%s\n", linhas[i]);
             // separa a palavra do significado
             divide_palavra(linhas[i], palavra, sinonimo);
             // insere na abp
@@ -44,8 +41,7 @@ int main()
         }
 
         // carrega o texto a ser parafraseado no vetor
-        carrega_texto("entrada.txt", texto, &numero_palavras);
-        //carrega_texto(argv[2], texto, &numero_palavras);
+        carrega_texto(argv[2], texto, &numero_palavras);
 
         // percorre o vetor
         while(j < numero_palavras && strlen(texto[j]) != 0)
@@ -75,8 +71,7 @@ int main()
         }
 
         // salva o texto de saida no arquivo binario
-        salva_texto("saida.txt", saida, numero_palavras);
-        //salva_texto(argv[3], saida, numero_palavras);
+        salva_texto(argv[3], saida, numero_palavras);
 
         // mostra as estatisticas da abp na tela
         printf("\n============ ESTATÍSTICAS ABP ============\n"
@@ -91,10 +86,6 @@ int main()
                "Altura: %d\n"
                "Rotações: %d\n"
                "Comparações: %d\n\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, compAVL);
-    //}
-    preFixadoEsq2(arvoreABP, 1);
-    printf("\n\n");
-    preFixadoEsq2(arvoreAVL, 1);
-
+    }
     return 0;
 }

@@ -6,7 +6,7 @@
 void divide_palavra(char linha[], char palavra[], char sinonimo[])
 {
     char *aux;
-    aux = strtok(linha, " ");
+    aux = strtok(linha, " \n\t");
     if(aux != NULL)
     {
         strcpy(palavra, aux);
@@ -37,7 +37,7 @@ void aplica_separadores(char texto[][20], char linha[], int *numero_palavras)
  void remove_quebra_linha(char linhas[][40], char linha[], int *numero_linhas)
  {
     // armaze a linha do arquivo no vetor de linhas
-    strcpy(linhas[*numero_linhas], strtok(strlwr(linha), "\n\t"));
+    strcpy(linhas[*numero_linhas], strtok(strlwr(linha), "\n"));
     // incrementa o contador
     (*numero_linhas)++;
  }
