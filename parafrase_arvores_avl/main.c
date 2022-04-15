@@ -10,19 +10,28 @@ int main(int argc, char *argv[])
 {
     setlocale(LC_ALL, "");
 
-    pNodoA *arvoreABP, *arvoreAVL, *aux;
-    char saida[10000][20], texto[10000][20], linhas[10000][40], palavra[20], sinonimo[20];
-    int numero_palavras = 0, numero_linhas = 0, i = 0, j = 0, ok, compABP = 0, compAVL = 0;
+    pNodoA *arvoreAVL, *aux;
+    char saida[10000][20], texto[10000][20], linhas[10000][40];
+    char palavra[20], sinonimo[20];
+    int numero_palavras = 0, numero_linhas = 0;
+    int i = 0, j = 0, ok;
+    comp = 0;
     rotacao = 0;
 
-    if (argc!=4)  //numero de parametros esperado: nome do programa (argv[0]), nome do arq de entrada(argv[1]), nome do arq de saida(argv[2])
+    /*numero de parametros esperado:
+        nome do programa (argv[0]),
+        nome do arq dicionario(argv[1]),
+        nome do arq de entrada(argv[2]),
+        nome do arq de saida(argv[3])*/
+
+    // testa se 4 parametros foram informados
+    if (argc!=4)
     {
-        printf ("Numero incorreto de parametros.\n Para chamar o programa digite: parafrase_arvores <arq_dicionario> <arq_entrada> <arq_saida>\n");
+        printf ("Numero incorreto de parametros.\n Para chamar o programa digite: parafrase_arvores_avl <arq_dicionario> <arq_entrada> <arq_saida>\n");
         return 1;
     }else{
 
         // inicializa a arvore
-        arvoreABP = criaArvore();
         arvoreAVL = criaArvore();
 
         // carrega todas as linhas do dicionario no vetor
@@ -34,7 +43,6 @@ int main(int argc, char *argv[])
             // separa a palavra do significado
             divide_palavra(linhas[i], palavra, sinonimo);
             // insere na abp
-            arvoreABP = insereABP(arvoreABP, palavra, sinonimo);
             arvoreAVL = insereAVL(arvoreAVL, palavra, sinonimo, &ok);
             // incrementa o vetor
             i++;
@@ -46,26 +54,16 @@ int main(int argc, char *argv[])
         // percorre o vetor
         while(j < numero_palavras && strlen(texto[j]) != 0)
         {
-            // busca o nodo na arvore abp que tenha a chave que corresponde a palavra
-            comp = 0;
-            aux = consulta(arvoreABP, texto[j]);
-            compABP += comp;
-
             // busca o nodo na arvore avl que tenha a chave que corresponde a palavra
-            comp = 0;
             aux = consulta(arvoreAVL, texto[j]);
-            compAVL += comp;
 
-            // testa se o nodo est√° vazio
+            // testa se o nodo est· vazio
             if(aux != NULL)
-            {
                 // copia o sinonimo da palavra para o vetor de saida
                 strcpy(saida[j], aux->sinonimo);
-            }else
-            {
+            else
                 // se o nodo estiver vazio, copia a propria palavra buscada no vetor de saida
                 strcpy(saida[j], texto[j]);
-            }
             // incrementa o vetor
             j++;
         }
@@ -73,19 +71,13 @@ int main(int argc, char *argv[])
         // salva o texto de saida no arquivo binario
         salva_texto(argv[3], saida, numero_palavras);
 
-        // mostra as estatisticas da abp na tela
-        printf("\n============ ESTAT√çSTICAS ABP ============\n"
-               "N√∫mero de Nodos: %d\n"
-               "Altura: %d\n"
-               "Rota√ß√µes: 0\n"
-               "Compara√ß√µes: %d\n\n\n", contaNodos(arvoreABP), alturaArvore(arvoreABP), compABP);
-
         // mostra as estatisticas da avl na tela
-        printf("\n============ ESTAT√çSTICAS AVL ============\n"
-               "N√∫mero de Nodos: %d\n"
+        printf("\n\n============ ESTATÕSTICAS AVL ============\n"
+               "N˙mero de Nodos: %d\n"
                "Altura: %d\n"
-               "Rota√ß√µes: %d\n"
-               "Compara√ß√µes: %d\n\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, compAVL);
+               "RotaÁıes: %d\n"
+               "ComparaÁıes: %d\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, comp);
     }
+
     return 0;
 }

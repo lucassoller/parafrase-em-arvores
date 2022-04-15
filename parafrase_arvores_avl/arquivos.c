@@ -9,21 +9,25 @@ void salva_texto(char nome_arquivo[], char saida[][20], int numero_palavras)
 {
     FILE *arq = NULL;
 
-    // abre/cria arquivo
-    if((arq = fopen(nome_arquivo, "w")))
+    // testa se tem alguma palavra para ser salva
+    if(numero_palavras > 0)
     {
-        // percorre o vetor do texto
-        for(int i = 0; i < numero_palavras; i++)
+        // abre/cria arquivo
+        if((arq = fopen(nome_arquivo, "w")))
         {
-            // salva a palavra no arquivo
-            fprintf(arq, "%s ", saida[i]);
+            // percorre o vetor do texto
+            for(int i = 0; i < numero_palavras; i++)
+            {
+                // salva a palavra no arquivo
+                fprintf(arq, "%s ", saida[i]);
+            }
+            // fecha o arquivo
+            fclose(arq);
+            printf("Arquivo criado com sucesso! %d palavras foram inseridas\n", numero_palavras);
         }
-        // fecha o arquivo
-        fclose(arq);
-        printf("Arquivo criado com sucesso! %d palavras foram inseridas\n", numero_palavras);
-    }else{
-        printf("NÃ£o foi possÃ­vel criar o arquivo\n");
+        else printf("Não foi possível criar o arquivo\n");
     }
+    else printf("Não há nenhuma palavra a ser salva");
 }
 
 
@@ -44,10 +48,14 @@ void carrega_linhas(char nome_arquivo[], char linhas[][40], int *numero_linhas)
         }
         // fecha o arquivo
         fclose(arq);
-        printf("Arquivo carregado com sucesso! %d linhas foram carregadas\n", *numero_linhas);
-    }else{
-        printf("NÃ£o foi possÃ­vel carregar o arquivo\n");
+
+        // testa se alguma palavra foi carregada
+        if(*numero_linhas > 0)
+            printf("Arquivo carregado com sucesso! %d linhas foram carregadas\n", *numero_linhas);
+        else
+            printf("Nenhuma palavra foi carregada do arquivo");
     }
+    else printf("Não foi possível carregar o arquivo\n");
 }
 
 // carrega cada palavra do arquivo em um vetor de texto
@@ -67,8 +75,12 @@ void carrega_texto(char nome_arquivo[], char texto[][20], int *numero_palavras)
         }
         // fecha o arquivo
         fclose(arq);
-        printf("Arquivo carregado com sucesso! %d palavras foram carregadas\n", *numero_palavras);
-    }else{
-        printf("NÃ£o foi possÃ­vel carregar o arquivo\n");
+
+        // testa se alguma palavra foi carregada
+        if(*numero_palavras > 0)
+            printf("Arquivo carregado com sucesso! %d palavras foram carregadas\n", *numero_palavras);
+        else
+            printf("Nenhuma palavra foi carregada do arquivo");
     }
+    else printf("Não foi possível carregar o arquivo\n");
 }

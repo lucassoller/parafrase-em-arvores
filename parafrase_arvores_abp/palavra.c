@@ -10,7 +10,7 @@ void divide_palavra(char linha[], char palavra[], char sinonimo[])
     if(aux != NULL)
     {
         strcpy(palavra, aux);
-        aux = strtok(NULL, " ");
+        aux = strtok(NULL, " \n\t");
         strcpy(sinonimo, aux);
     }
 }
