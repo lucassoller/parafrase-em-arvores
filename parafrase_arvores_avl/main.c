@@ -2,14 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 #include <locale.h>
+#include <time.h>
 #include "arquivos.h"
 #include "arvore.h"
 #include "palavra.h"
 
 int main(int argc, char *argv[])
 {
-    setlocale(LC_ALL, "");
-
+    setlocale(LC_ALL, ""); // imprimir caracteres com acento
+    clock_t start1, end1, start2, end2; // contar o tempo decorrido
+    float tempo1, tempo2;
     pNodoA *arvoreAVL, *aux;
     char saida[10000][20], texto[10000][20], linhas[10000][40];
     char palavra[20], sinonimo[20];
@@ -31,11 +33,14 @@ int main(int argc, char *argv[])
         return 1;
     }else{
 
-        // inicializa a arvore
-        arvoreAVL = criaArvore();
-
         // carrega todas as linhas do dicionario no vetor
         carrega_linhas(argv[1], linhas, &numero_linhas);
+
+        // marca o tempo de inicio da criação da avl
+        start1 = clock();
+
+        // inicializa a arvore
+        arvoreAVL = criaArvore();
 
         // percorre o vetor e insere cada linha do dicionario na abp
         while(i < numero_linhas && strlen(linhas[i]) != 0)
@@ -48,8 +53,14 @@ int main(int argc, char *argv[])
             i++;
         }
 
+        // marca o tempo de fim da criação da avl
+        end1 = clock();
+
         // carrega o texto a ser parafraseado no vetor
         carrega_texto(argv[2], texto, &numero_palavras);
+
+        // marca o tempo de inicio da busca na avl e substituição no texto
+        start2 = clock();
 
         // percorre o vetor
         while(j < numero_palavras && strlen(texto[j]) != 0)
@@ -68,15 +79,24 @@ int main(int argc, char *argv[])
             j++;
         }
 
+        // marca o tempo de fim da busca na avl e substituição no texto
+        end2 = clock();
+
         // salva o texto de saida no arquivo binario
         salva_texto(argv[3], saida, numero_palavras);
+
+        // calcula os tempos decorridos
+        tempo1 = (float)(end1 - start1) / CLOCKS_PER_SEC * 1000;
+        tempo2 = (float)(end2 - start2) / CLOCKS_PER_SEC * 1000;
 
         // mostra as estatisticas da avl na tela
         printf("\n\n============ ESTATÍSTICAS AVL ============\n"
                "Número de Nodos: %d\n"
                "Altura: %d\n"
                "Rotações: %d\n"
-               "Comparações: %d\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, comp);
+               "Comparações: %d\n"
+               "Tempo para criação da avl: %.3f s\n"
+               "Tempo para busca das palavras do texto na avl: %.3f s\n\n", contaNodos(arvoreAVL), alturaArvore(arvoreAVL), rotacao, comp, tempo1, tempo2);
     }
 
     return 0;

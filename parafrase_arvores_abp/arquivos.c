@@ -23,11 +23,11 @@ void salva_texto(char nome_arquivo[], char saida[][20], int numero_palavras)
             }
             // fecha o arquivo
             fclose(arq);
-            printf("Arquivo criado com sucesso! %d palavras foram inseridas\n", numero_palavras);
+            printf("Arquivo %s criado com sucesso! %d palavras foram inseridas\n", nome_arquivo, numero_palavras);
         }
-        else printf("NÃ£o foi possÃ­vel criar o arquivo\n");
+        else printf("Não foi possível criar o arquivo %s\n", nome_arquivo);
     }
-    else printf("NÃ£o hÃ¡ nenhuma palavra a ser salva");
+    else printf("Não há nenhuma palavra a ser salva no arquivo %s", nome_arquivo);
 }
 
 
@@ -51,11 +51,11 @@ void carrega_linhas(char nome_arquivo[], char linhas[][40], int *numero_linhas)
 
         // testa se alguma palavra foi carregada
         if(*numero_linhas > 0)
-            printf("Arquivo carregado com sucesso! %d linhas foram carregadas\n", *numero_linhas);
+            printf("Arquivo %s carregado com sucesso! %d linhas foram carregadas\n", nome_arquivo, *numero_linhas);
         else
-            printf("Nenhuma palavra foi carregada do arquivo");
+            printf("Nenhuma palavra foi carregada do arquivo %s", nome_arquivo);
     }
-    else printf("NÃ£o foi possÃ­vel carregar o arquivo\n");
+    else printf("Não foi possível carregar o arquivo %s\n", nome_arquivo);
 }
 
 // carrega cada palavra do arquivo em um vetor de texto
@@ -78,9 +78,9 @@ void carrega_texto(char nome_arquivo[], char texto[][20], int *numero_palavras)
 
         // testa se alguma palavra foi carregada
         if(*numero_palavras > 0)
-            printf("Arquivo carregado com sucesso! %d palavras foram carregadas\n", *numero_palavras);
+            printf("Arquivo %s carregado com sucesso! %d palavras foram carregadas\n", nome_arquivo, *numero_palavras);
         else
-            printf("Nenhuma palavra foi carregada do arquivo");
+            printf("Nenhuma palavra foi carregada do arquivo %s", nome_arquivo);
     }
-    else printf("NÃ£o foi possÃ­vel carregar o arquivo\n");
+    else printf("Não foi possível carregar o arquivo %s\n", nome_arquivo);
 }
