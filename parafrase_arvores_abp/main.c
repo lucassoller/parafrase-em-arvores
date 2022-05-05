@@ -103,8 +103,8 @@ int main(int argc, char *argv[])
         salva_texto(argv[3], saida, numero_palavras);
 
         // calcula os tempos decorridos
-        tempo1 = (float)(end1 - start1) / CLOCKS_PER_SEC * 1000;
-        tempo2 = (float)(end2 - start2) / CLOCKS_PER_SEC * 1000;
+        tempo1 = (float)(end1 - start1) / CLOCKS_PER_SEC;
+        tempo2 = (float)(end2 - start2) / CLOCKS_PER_SEC;
 
         // mostra as estatisticas da abp na tela
         printf("\n\n============ ESTATÍSTICAS ABP ============\n"
@@ -112,8 +112,8 @@ int main(int argc, char *argv[])
                "Altura: %d\n"
                "Rotações: 0\n"
                "Comparações: %d\n"
-               "Tempo para criação da avl: %.3f s\n"
-               "Tempo para busca das palavras do texto na avl: %.3f s\n\n", contaNodos(arvoreABP), alturaArvore(arvoreABP), comp, tempo1, tempo2);
+               "Tempo para criação da abp: %.3f s\n"
+               "Tempo para busca das palavras do texto na abp: %.3f s\n\n", contaNodos(arvoreABP), alturaArvore(arvoreABP), comp, tempo1, tempo2);
 
         // mostra as estatisticas da avl na tela
        /* printf("\n============ ESTATÍSTICAS AVL ============\n"

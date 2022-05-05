@@ -86,8 +86,8 @@ int main(int argc, char *argv[])
         salva_texto(argv[3], saida, numero_palavras);
 
         // calcula os tempos decorridos
-        tempo1 = (float)(end1 - start1) / CLOCKS_PER_SEC * 1000;
-        tempo2 = (float)(end2 - start2) / CLOCKS_PER_SEC * 1000;
+        tempo1 = (float)(end1 - start1) / CLOCKS_PER_SEC;
+        tempo2 = (float)(end2 - start2) / CLOCKS_PER_SEC;
 
         // mostra as estatisticas da avl na tela
         printf("\n\n============ ESTATÍSTICAS AVL ============\n"

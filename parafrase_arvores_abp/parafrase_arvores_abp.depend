@@ -41,14 +41,14 @@
 	<stdlib.h>
 	<locale.h>
 
-1649963960 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arquivos.c
+1650071230 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arquivos.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 	"arquivos.h"
 	"palavra.h"
 
-1649985165 c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arquivos.h
+1650070140 c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arquivos.h
 	<stdio.h>
 	<stdlib.h>
 
@@ -56,7 +56,7 @@
 	<stdio.h>
 	<stdlib.h>
 
-1649823503 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arvore.c
+1650070130 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\arvore.c
 	<string.h>
 	<stdio.h>
 	<stdlib.h>
@@ -66,12 +66,12 @@
 	<stdio.h>
 	<stdlib.h>
 
-1649919012 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\palavra.c
+1650070017 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\palavra.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
 
-1650067520 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\main.c
+1650069311 source:c:\codeblockaula\estruturas\parafrase-em-arvores\parafrase_arvores_abp\main.c
 	<stdio.h>
 	<stdlib.h>
 	<string.h>
